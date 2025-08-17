@@ -85,33 +85,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
     return parseInt(hours || '0') + parseInt(minutes || '0') / 60;
   };
 
-  // Calculate total time from session-based estimation
-  const calculateSessionBasedTotal = useMemo(() => {
-    if (formData.estimationMode !== 'session' || !formData.deadline || formData.deadlineType === 'none') {
-      return 0;
-    }
-
-    const sessionDuration = convertToDecimalHours(formData.sessionDurationHours, formData.sessionDurationMinutes);
-    if (sessionDuration <= 0) return 0;
-
-    const startDate = new Date(formData.startDate || new Date().toISOString().split('T')[0]);
-    const deadlineDate = new Date(formData.deadline);
-    const timeDiff = deadlineDate.getTime() - startDate.getTime();
-    const totalDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)) + 1; // +1 to include start day
-
-    let workDays = 0;
-    // Simple calculation: sessions distributed based on deadline pressure
-    const daysUntilDeadline = Math.ceil((new Date(formData.deadline).getTime() - new Date(formData.startDate || today).getTime()) / (1000 * 60 * 60 * 24));
-    if (daysUntilDeadline < 7) {
-      workDays = totalDays; // Daily for urgent deadlines
-    } else if (daysUntilDeadline < 14) {
-      workDays = Math.ceil(totalDays / 2); // Every other day
-    } else {
-      workDays = Math.ceil(totalDays / 3); // Every 2-3 days
-    }
-
-    return sessionDuration * workDays;
-  }, [formData.estimationMode, formData.sessionDurationHours, formData.sessionDurationMinutes, formData.deadline, formData.deadlineType, formData.startDate]);
+  // Simplified: no complex session-based calculation needed
 
   // Get effective total time (either direct input or calculated from sessions)
   const getEffectiveTotalTime = () => {
