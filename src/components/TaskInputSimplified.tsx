@@ -521,37 +521,6 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
               )}
           </div>
 
-          {/* 6. Session Planning */}
-          {!formData.isOneTimeTask && (
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
-                Session Duration
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  value={formData.sessionDuration}
-                  onChange={e => setFormData(f => ({ ...f, sessionDuration: parseFloat(e.target.value) || 2 }))}
-                  min="0.5"
-                  max="8"
-                  step="0.5"
-                  className="w-24 px-3 py-2 border border-white/30 dark:border-white/20 rounded-xl text-sm bg-white/70 dark:bg-black/20 dark:text-white focus:ring-2 focus:ring-violet-500 focus:border-transparent"
-                />
-                <span className="text-sm text-gray-600 dark:text-gray-400">hours per session</span>
-              </div>
-
-              {formData.deadline && (
-                <div className="mt-2 p-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded text-xs">
-                  <div className="font-medium text-blue-800 dark:text-blue-200">
-                    📅 Smart Distribution Preview
-                  </div>
-                  <div className="text-blue-700 dark:text-blue-300 mt-1">
-                    Sessions distributed automatically based on deadline pressure
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
 
           {/* 7. Time Estimation */}
           <div>
