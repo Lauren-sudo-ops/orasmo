@@ -288,8 +288,7 @@ const TaskList: React.FC<TaskListProps> = ({ tasks, onUpdateTask, onDeleteTask, 
       impact: task.impact || (task.importance ? 'high' : 'low'),
       deadlineType: task.deadlineType || (task.deadline ? 'hard' : 'none'),
       schedulingPreference: task.schedulingPreference || 'consistent',
-      targetFrequency: task.targetFrequency || 'daily', // Default to daily for all tasks
-      respectFrequencyForDeadlines: task.respectFrequencyForDeadlines !== false, // Default to true
+      sessionDuration: task.sessionDuration || 2, // Default to 2 hours per session
       preferredTimeSlots: task.preferredTimeSlots || [],
       minWorkBlock: task.minWorkBlock || 30,
       maxSessionLength: task.maxSessionLength || 2,
