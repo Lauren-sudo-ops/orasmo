@@ -340,8 +340,7 @@ const TaskList: React.FC<TaskListProps> = ({ tasks, onUpdateTask, onDeleteTask, 
         importance: editFormData.impact === 'high',
         priority: editFormData.impact === 'high', // Add priority field
         // Ensure all advanced fields are properly updated
-        targetFrequency: editFormData.targetFrequency,
-        respectFrequencyForDeadlines: editFormData.respectFrequencyForDeadlines,
+        sessionDuration: editFormData.sessionDuration,
         preferredTimeSlots: editFormData.preferredTimeSlots,
         minWorkBlock: editFormData.minWorkBlock,
         maxSessionLength: editFormData.maxSessionLength,
