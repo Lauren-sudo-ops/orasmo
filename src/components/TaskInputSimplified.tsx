@@ -124,35 +124,23 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
     return convertToDecimalHours(formData.estimatedHours, formData.estimatedMinutes);
   };
 
-  // Check time restrictions for frequency preferences
-  const frequencyRestrictions = useMemo(() => {
-    if (!formData.deadline || formData.deadlineType === 'none') {
-      return { disableWeekly: false, disable3xWeek: false };
-    }
-
-    const startDate = new Date(formData.startDate || new Date().toISOString().split('T')[0]);
-    const deadlineDate = new Date(formData.deadline);
-    const timeDiff = deadlineDate.getTime() - startDate.getTime();
-    const daysUntilDeadline = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-
-    return {
-      disableWeekly: daysUntilDeadline < 14, // Less than 2 weeks
-      disable3xWeek: daysUntilDeadline < 7   // Less than 1 week
-    };
-  }, [formData.deadline, formData.deadlineType, formData.startDate]);
-
-  // Auto-adjust frequency when restrictions change
-  // No frequency restrictions needed - using deadline-based distribution
-
-  // Check if deadline conflicts with frequency preference
-  const deadlineConflict = useMemo(() => {
+  // Session distribution calculation for display
+  const sessionDistribution = useMemo(() => {
     if (!formData.deadline || formData.deadlineType === 'none' || formData.isOneTimeTask) {
-      return { hasConflict: false };
+      return {
+        suggestedFrequency: 'relaxed' as const,
+        description: 'Sessions will be distributed based on available time slots',
+        estimatedSessions: 0
+      };
     }
 
     const effectiveTime = getEffectiveTotalTime();
     if (effectiveTime <= 0) {
-      return { hasConflict: false };
+      return {
+        suggestedFrequency: 'relaxed' as const,
+        description: 'Sessions will be distributed based on available time slots',
+        estimatedSessions: 0
+      };
     }
 
     return calculateSessionDistribution(
