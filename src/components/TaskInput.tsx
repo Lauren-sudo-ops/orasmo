@@ -436,7 +436,6 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
       // Session-based estimation properties
       sessionDuration: formData.sessionDuration,
       totalTimeNeeded: parseFloat(formData.totalTimeNeeded || '0') || undefined,
-      maxSessionLength: formData.deadlineType === 'none' ? formData.maxSessionLength : undefined,
       isOneTimeTask: formData.isOneTimeTask,
       startDate: formData.startDate || today,
     });
