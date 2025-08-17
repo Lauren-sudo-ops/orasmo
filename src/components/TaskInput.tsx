@@ -782,25 +782,6 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
                       </div>
                     )}
 
-                    {/* Maximum session length for no-deadline tasks */}
-                    {formData.deadlineType === 'none' && (
-                      <div>
-                        <label className="block text-xs font-medium text-gray-700 dark:text-gray-200 mb-1">Maximum session length</label>
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="number"
-                            min={0.5}
-                            max={8}
-                            step={0.5}
-                            value={formData.maxSessionLength}
-                            onChange={e => setFormData(f => ({ ...f, maxSessionLength: Math.max(0.5, Math.min(8, parseFloat(e.target.value) || 2)) }))}
-                            className="w-24 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent border-gray-300 bg-white dark:bg-gray-800 dark:text-white"
-                          />
-                          <span className="text-xs text-gray-600 dark:text-gray-400">hours</span>
-                        </div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">Only applies to tasks without deadlines.</div>
-                      </div>
-                    )}
                   </div>
                 </div>
               )}
