@@ -574,93 +574,66 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
               )}
             </div>
 
-            {/* Work Frequency Preference */}
+            {/* Session-Based Estimation */}
             {!formData.isOneTimeTask && (
               <div className="mt-4">
                 <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
-                  How often would you like to work on this?
+                  Session Planning
                 </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { value: 'daily', label: ' Daily progress', desc: 'Work a bit each day' },
-                    { value: '3x-week', label: ' Few times per week', desc: 'Every 2-3 days' },
-                    { value: 'weekly', label: ' Weekly sessions', desc: 'Once per week' },
-                    { value: 'flexible', label: ' When I have time', desc: 'Flexible scheduling' }
-                  ].map(option => {
-                    const isDisabled = (option.value === 'weekly' && frequencyRestrictions.disableWeekly) ||
-                                     (option.value === '3x-week' && frequencyRestrictions.disable3xWeek);
 
-                    return (
-                      <label key={option.value} className={`flex flex-col p-3 border rounded-xl transition-colors ${
-                        isDisabled
-                          ? 'border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 cursor-not-allowed opacity-50'
-                          : formData.targetFrequency === option.value
-                            ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-300 dark:border-blue-600 cursor-pointer hover:bg-white dark:hover:bg-gray-700'
-                            : 'border-gray-200 dark:border-gray-600 cursor-pointer hover:bg-white dark:hover:bg-gray-700'
-                      }`}>
-                        <input
-                          type="radio"
-                          name="targetFrequency"
-                          value={option.value}
-                          checked={formData.targetFrequency === option.value}
-                          disabled={isDisabled}
-                          onChange={() => !isDisabled && setFormData(f => ({ ...f, targetFrequency: option.value as any }))}
-                          className="sr-only"
-                        />
-                        <div className={`text-sm font-medium ${isDisabled ? 'text-gray-500 dark:text-gray-500' : 'text-gray-800 dark:text-white'}`}>
-                          {option.label}
-                          {isDisabled && option.value === 'weekly' && ' (Need 2+ weeks)'}
-                          {isDisabled && option.value === '3x-week' && ' (Need 1+ week)'}
-                        </div>
-                        <div className={`text-xs ${isDisabled ? 'text-gray-400 dark:text-gray-500' : 'text-gray-600 dark:text-gray-400'}`}>
-                          {isDisabled
-                            ? option.value === 'weekly'
-                              ? 'Deadline too close for weekly preference'
-                              : 'Deadline too close for this frequency'
-                            : option.desc
-                          }
-                        </div>
-                      </label>
-                    );
-                  })}
+                <div className="space-y-3">
+                  {/* Session Duration Input */}
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-200 mb-1">
+                      Preferred session duration
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        value={formData.sessionDuration}
+                        onChange={e => setFormData(f => ({ ...f, sessionDuration: parseFloat(e.target.value) || 2 }))}
+                        min="0.5"
+                        max="8"
+                        step="0.5"
+                        className="w-20 px-2 py-1 border rounded text-sm bg-white dark:bg-gray-800 dark:text-white"
+                      />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">hours per session</span>
+                    </div>
+                  </div>
+
+                  {/* Alternative Total Time Input */}
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-200 mb-1">
+                      Total time needed (optional alternative to estimation above)
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        value={formData.totalTimeNeeded}
+                        onChange={e => setFormData(f => ({ ...f, totalTimeNeeded: e.target.value }))}
+                        placeholder="e.g., 12"
+                        min="0"
+                        step="0.5"
+                        className="w-24 px-2 py-1 border rounded text-sm bg-white dark:bg-gray-800 dark:text-white"
+                      />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">total hours</span>
+                    </div>
+                  </div>
+
+                  {/* Session Calculation Display */}
+                  {sessionCalculation.totalHours > 0 && (
+                    <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg">
+                      <div className="text-sm font-medium text-blue-800 dark:text-blue-200 mb-1">
+                        📅 Session Plan Preview
+                      </div>
+                      <div className="text-xs text-blue-700 dark:text-blue-300">
+                        <div>• {sessionCalculation.estimatedSessions} sessions of {sessionCalculation.sessionDuration}h each</div>
+                        <div>• Total: {sessionCalculation.totalHours}h</div>
+                        <div className="mt-1 font-medium">{sessionDistribution.description}</div>
+                      </div>
+                    </div>
+                  )}
                 </div>
-
-                {/* Frequency Restriction Warnings */}
-                {(frequencyRestrictions.disableWeekly || frequencyRestrictions.disable3xWeek) && (
-                  <div className="mt-2 p-3 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-700 rounded-lg">
-                    <div className="flex items-start gap-2">
-                      <span className="text-orange-500 text-sm">⚠️</span>
-                      <div className="text-xs text-orange-700 dark:text-orange-200">
-                        <div className="font-medium mb-1">Frequency Options Limited</div>
-                        {frequencyRestrictions.disableWeekly && (
-                          <div className="mb-1">• Weekly sessions need at least 2 weeks between start date and deadline</div>
-                        )}
-                        {frequencyRestrictions.disable3xWeek && (
-                          <div className="mb-1">• 2-3 days frequency needs at least 1 week between start date and deadline</div>
-                        )}
-                        <div className="text-orange-600 dark:text-orange-300 font-medium">Consider extending your deadline or using daily progress instead.</div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Show warning if frequency conflicts with deadline */}
-                {deadlineConflict.hasConflict && (
-                  <div className="mt-2 p-2 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded text-xs text-amber-700 dark:text-amber-200">
-                    <div className="flex items-start gap-1">
-                      <span className="text-amber-600 dark:text-amber-400"></span>
-                      <div>
-                        <div className="font-medium">Frequency preference may not allow completion before deadline</div>
-                        <div className="mt-1">{deadlineConflict.reason}</div>
-                        {deadlineConflict.recommendedFrequency && (
-                          <div className="mt-1">
-                            <strong>Recommended:</strong> Switch to "{deadlineConflict.recommendedFrequency}" frequency, or daily scheduling will be used instead.
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
             )}
 
