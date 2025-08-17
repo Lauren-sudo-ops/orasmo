@@ -140,26 +140,20 @@ const TaskList: React.FC<TaskListProps> = ({ tasks, onUpdateTask, onDeleteTask, 
     const timeDiff = deadlineDate.getTime() - startDate.getTime();
     const totalDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)) + 1; // +1 to include start day
 
+    // Calculate sessions based on deadline pressure
     let workDays = 0;
-    switch (editFormData.targetFrequency) {
-      case 'daily':
-        workDays = totalDays;
-        break;
-      case '3x-week':
-        workDays = Math.floor((totalDays / 7) * 3) + Math.min(3, totalDays % 7);
-        break;
-      case 'weekly':
-        workDays = Math.ceil(totalDays / 7);
-        break;
-      case 'flexible':
-        workDays = Math.ceil(totalDays * 0.7); // Assume 70% of days for flexible
-        break;
-      default:
-        workDays = totalDays;
+    const daysUntilDeadline = Math.ceil((new Date(editFormData.deadline).getTime() - new Date(editFormData.startDate || new Date().toISOString().split('T')[0]).getTime()) / (1000 * 60 * 60 * 24));
+
+    if (daysUntilDeadline < 7) {
+      workDays = totalDays; // Daily for urgent deadlines
+    } else if (daysUntilDeadline < 14) {
+      workDays = Math.ceil(totalDays / 2); // Every other day
+    } else {
+      workDays = Math.ceil(totalDays / 3); // Every 2-3 days
     }
 
     return sessionDuration * workDays;
-  }, [editFormData.estimationMode, editFormData.sessionDurationHours, editFormData.sessionDurationMinutes, editFormData.deadline, editFormData.deadlineType, editFormData.startDate, editFormData.targetFrequency]);
+  }, [editFormData.estimationMode, editFormData.sessionDurationHours, editFormData.sessionDurationMinutes, editFormData.deadline, editFormData.deadlineType, editFormData.startDate]);
 
   // Get effective total time (either direct input or calculated from sessions)
   const getEffectiveTotalTime = () => {
