@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Plus, Info, HelpCircle, ChevronDown, ChevronUp, Clock, X } from 'lucide-react';
 import { Task, UserSettings, StudyPlan, FixedCommitment } from '../types';
-import { checkFrequencyDeadlineConflict, findNextAvailableTimeSlot, doesCommitmentApplyToDate, getEffectiveStudyWindow } from '../utils/scheduling';
+import { findNextAvailableTimeSlot, doesCommitmentApplyToDate, getEffectiveStudyWindow } from '../utils/scheduling';
 import TimeEstimationModal from './TimeEstimationModal';
 
 interface TaskInputProps {
@@ -25,14 +25,13 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
     taskType: '',
     deadlineType: 'hard' as 'hard' | 'soft' | 'none',
     schedulingPreference: 'consistent' as 'consistent' | 'opportunistic' | 'intensive',
-    targetFrequency: 'daily' as 'daily' | 'weekly' | '3x-week' | 'flexible',
+    sessionDuration: 2, // Default session duration in hours
     maxSessionLength: 2, // Default 2 hours for no-deadline tasks
     isOneTimeTask: false,
     startDate: new Date().toISOString().split('T')[0],
     // Session-based estimation fields
     estimationMode: 'total' as 'total' | 'session',
-    sessionDurationHours: '',
-    sessionDurationMinutes: '30',
+    totalTimeNeeded: '',
   });
 
   const [showTimeEstimationModal, setShowTimeEstimationModal] = useState(false);
