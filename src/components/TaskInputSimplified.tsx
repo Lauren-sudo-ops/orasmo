@@ -237,7 +237,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
       deadlineType: formData.deadlineType,
       schedulingPreference: formData.schedulingPreference,
       sessionDuration: formData.sessionDuration,
-      preferredSessionDuration: formData.estimationMode === 'session' ? convertToDecimalHours(formData.sessionDurationHours, formData.sessionDurationMinutes) : undefined,
+      totalTimeNeeded: formData.totalTimeNeeded ? parseFloat(formData.totalTimeNeeded) : undefined,
       isOneTimeTask: formData.isOneTimeTask,
       startDate: formData.startDate || today,
     });
