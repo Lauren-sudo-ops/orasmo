@@ -197,7 +197,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
   const getValidationErrors = () => {
     const errors: string[] = [];
     if (!formData.title.trim()) errors.push('Task title is required');
-    if (totalTime <= 0 && (formData.estimationMode !== 'session' || calculateSessionBasedTotal <= 0)) {
+    if (totalTime <= 0 && (!formData.totalTimeNeeded || parseFloat(formData.totalTimeNeeded) <= 0)) {
       errors.push('Time estimation is required');
     }
     if (!formData.impact) errors.push('Task importance is required');
