@@ -116,34 +116,7 @@ const TaskList: React.FC<TaskListProps> = ({ tasks, onUpdateTask, onDeleteTask, 
     return daysUntilDeadline <= 3 && editFormData.importance === false;
   }, [editFormData.deadline, editFormData.importance]);
 
-  // Check time restrictions for frequency preferences (similar to TaskInput)
-  const frequencyRestrictions = useMemo(() => {
-    if (!editFormData.deadline || editFormData.deadlineType === 'none') {
-      return { disableWeekly: false, disable3xWeek: false };
-    }
-
-    const startDate = new Date(editFormData.startDate || new Date().toISOString().split('T')[0]);
-    const deadlineDate = new Date(editFormData.deadline);
-    const timeDiff = deadlineDate.getTime() - startDate.getTime();
-    const daysUntilDeadline = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-
-    return {
-      disableWeekly: daysUntilDeadline < 14, // Less than 2 weeks
-      disable3xWeek: daysUntilDeadline < 7   // Less than 1 week
-    };
-  }, [editFormData.deadline, editFormData.deadlineType, editFormData.startDate]);
-
-  // Auto-adjust frequency when restrictions change (similar to TaskInput)
-  React.useEffect(() => {
-    if (editingTaskId) {
-      if (frequencyRestrictions.disableWeekly && editFormData.targetFrequency === 'weekly') {
-        setEditFormData(prev => ({ ...prev, targetFrequency: 'daily' }));
-      }
-      if (frequencyRestrictions.disable3xWeek && editFormData.targetFrequency === '3x-week') {
-        setEditFormData(prev => ({ ...prev, targetFrequency: 'daily' }));
-      }
-    }
-  }, [frequencyRestrictions.disableWeekly, frequencyRestrictions.disable3xWeek, editFormData.targetFrequency, editingTaskId]);
+  // No frequency restrictions needed - using session-based estimation
 
   // Reset conflicting options when one-sitting task is toggled
   React.useEffect(() => {
