@@ -30,6 +30,10 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
     startDate: new Date().toISOString().split('T')[0],
     // Simplified estimation fields
     totalTimeNeeded: '',
+    // Temporary: keep these to prevent runtime errors until UI is cleaned up
+    estimationMode: 'total' as 'total' | 'session',
+    sessionDurationHours: '',
+    sessionDurationMinutes: '30',
   });
 
   const [showTimeEstimationModal, setShowTimeEstimationModal] = useState(false);
