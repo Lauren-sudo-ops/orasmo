@@ -581,32 +581,6 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
               <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200">
                 Time Estimation <span className="text-red-500">*</span>
               </label>
-              {!formData.isOneTimeTask && (
-                <div className="flex bg-white/50 dark:bg-black/30 rounded-lg p-1 border border-white/30 dark:border-white/20">
-                  <button
-                    type="button"
-                    onClick={() => setFormData(f => ({ ...f, estimationMode: 'total' }))}
-                    className={`px-3 py-1 text-xs rounded-md transition-colors ${
-                      formData.estimationMode === 'total'
-                        ? 'bg-violet-600 text-white shadow-sm'
-                        : 'text-gray-600 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-black/30'
-                    }`}
-                  >
-                    Total Time
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFormData(f => ({ ...f, estimationMode: 'session' }))}
-                    className={`px-3 py-1 text-xs rounded-md transition-colors ${
-                      formData.estimationMode === 'session'
-                        ? 'bg-violet-600 text-white shadow-sm'
-                        : 'text-gray-600 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-black/30'
-                    }`}
-                  >
-                    Session-Based
-                  </button>
-                </div>
-              )}
             </div>
 
             {formData.estimationMode === 'total' ? (
