@@ -748,32 +748,6 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
             </div>
           </div>
 
-          {/* Advanced Timeline Options - Only show for tasks without deadline */}
-          {!formData.deadline && (
-          <div>
-            <button
-              type="button"
-              onClick={() => setShowTaskTimeline(!showTaskTimeline)}
-              className="flex items-center gap-2 text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 text-sm font-medium transition-colors"
-            >
-              {showTaskTimeline ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-              Advanced Options
-            </button>
-
-            {showTaskTimeline && (
-              <div className="mt-2 p-3 bg-white/30 dark:bg-black/20 rounded-lg border border-white/20 dark:border-white/10">
-                {formData.isOneTimeTask && (
-                  <div className="mb-3 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-700">
-                    <div className="text-sm text-blue-800 dark:text-blue-200">
-                      📅 <strong>One-sitting tasks are always scheduled on the deadline day</strong> regardless of importance level.
-                    </div>
-                  </div>
-                )}
-
-              </div>
-            )}
-          </div>
-          )}
 
           {/* Validation Feedback */}
           {!isFormValid && showValidationErrors && (
