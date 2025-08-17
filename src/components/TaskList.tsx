@@ -18,8 +18,7 @@ type EditFormData = Partial<Task> & {
   impact?: string;
   deadlineType?: 'hard' | 'soft' | 'none';
   schedulingPreference?: 'consistent' | 'opportunistic' | 'intensive';
-  targetFrequency?: 'daily' | 'weekly' | '3x-week' | 'flexible';
-  respectFrequencyForDeadlines?: boolean;
+  sessionDuration?: number; // Preferred session duration in hours
   preferredTimeSlots?: ('morning' | 'afternoon' | 'evening')[];
   minWorkBlock?: number;
   maxSessionLength?: number;
