@@ -114,7 +114,6 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
     // New fields for deadline flexibility
     deadlineType: 'hard' as 'hard' | 'soft' | 'none',
     schedulingPreference: 'consistent' as 'consistent' | 'opportunistic' | 'intensive',
-    sessionDuration: 2, // Preferred session duration in hours
     totalTimeNeeded: '', // Total time needed (alternative input method)
     isOneTimeTask: false, // New field for one-time tasks
     startDate: new Date().toISOString().split('T')[0], // New: start date defaults to today
@@ -564,7 +563,7 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
                           <div className="ml-2">
                             • Choose a different deadline date<br/>
                             • Reduce the estimated time<br/>
-                            • Move or remove conflicting commitments<br/>
+                            �� Move or remove conflicting commitments<br/>
                             • Uncheck "one-sitting" to allow flexible scheduling
                           </div>
                         </div>
