@@ -36,7 +36,6 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
   });
 
   const [showTimeEstimationModal, setShowTimeEstimationModal] = useState(false);
-  const [showTaskTimeline, setShowTaskTimeline] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [showValidationErrors, setShowValidationErrors] = useState(false);
   const today = new Date().toISOString().split('T')[0];
