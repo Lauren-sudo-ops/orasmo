@@ -258,9 +258,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
       sessionDuration: 2,
       isOneTimeTask: false,
       startDate: today,
-      estimationMode: 'total',
-      sessionDurationHours: '',
-      sessionDurationMinutes: '30',
+      totalTimeNeeded: '',
     });
     // Hide the form after successful submission
     onCancel?.();
