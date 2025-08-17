@@ -76,8 +76,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
   // Reset conflicting options when one-sitting task is toggled
   useEffect(() => {
     if (formData.isOneTimeTask) {
-      // One-sitting tasks don't need session division and must use total time estimation
-      setFormData(f => ({ ...f, estimationMode: 'total' }));
+      // One-sitting tasks don't need session division
     }
   }, [formData.isOneTimeTask]);
 
