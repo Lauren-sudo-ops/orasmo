@@ -114,7 +114,8 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
     // New fields for deadline flexibility
     deadlineType: 'hard' as 'hard' | 'soft' | 'none',
     schedulingPreference: 'consistent' as 'consistent' | 'opportunistic' | 'intensive',
-    targetFrequency: 'daily' as 'daily' | 'weekly' | '3x-week' | 'flexible', // Default to daily for all tasks
+    sessionDuration: 2, // Preferred session duration in hours
+    totalTimeNeeded: '', // Total time needed (alternative input method)
     maxSessionLength: 2, // Default 2 hours for no-deadline tasks
     isOneTimeTask: false, // New field for one-time tasks
     startDate: new Date().toISOString().split('T')[0], // New: start date defaults to today
@@ -149,50 +150,41 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
   // Reset conflicting options when one-sitting task is toggled
   useEffect(() => {
     if (formData.isOneTimeTask) {
-      // One-sitting tasks don't need frequency preferences
-      setFormData(f => ({ ...f, targetFrequency: 'daily' }));
+      // One-sitting tasks use the total time as session duration
+      const totalHours = parseFloat(formData.estimatedHours || '0') + parseFloat(formData.estimatedMinutes || '0') / 60;
+      setFormData(f => ({ ...f, sessionDuration: totalHours || 2 }));
     }
-  }, [formData.isOneTimeTask]);
+  }, [formData.isOneTimeTask, formData.estimatedHours, formData.estimatedMinutes]);
 
-  // Check time restrictions for frequency preferences
-  const frequencyRestrictions = useMemo(() => {
-    if (!formData.deadline || formData.deadlineType === 'none') {
-      return { disableWeekly: false, disable3xWeek: false };
-    }
-
-    const startDate = new Date(formData.startDate || new Date().toISOString().split('T')[0]);
-    const deadlineDate = new Date(formData.deadline);
-    const timeDiff = deadlineDate.getTime() - startDate.getTime();
-    const daysUntilDeadline = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+  // Calculate estimated sessions based on total time and session duration
+  const sessionCalculation = useMemo(() => {
+    const totalHours = parseFloat(formData.totalTimeNeeded || formData.estimatedHours || '0') + parseFloat(formData.estimatedMinutes || '0') / 60;
+    const sessionDuration = formData.sessionDuration || 2;
+    const estimatedSessions = Math.ceil(totalHours / sessionDuration);
 
     return {
-      disableWeekly: daysUntilDeadline < 14, // Less than 2 weeks
-      disable3xWeek: daysUntilDeadline < 7   // Less than 1 week
+      totalHours,
+      sessionDuration,
+      estimatedSessions
     };
-  }, [formData.deadline, formData.deadlineType, formData.startDate]);
+  }, [formData.totalTimeNeeded, formData.estimatedHours, formData.estimatedMinutes, formData.sessionDuration]);
 
   // Check if form is valid for submission
   const isFormInvalid = useMemo(() => {
-    // Invalid if weekly is selected but should be disabled
-    if (formData.targetFrequency === 'weekly' && frequencyRestrictions.disableWeekly) {
-      return true;
-    }
-    // Invalid if 3x-week is selected but should be disabled
-    if (formData.targetFrequency === '3x-week' && frequencyRestrictions.disable3xWeek) {
-      return true;
-    }
-    return false;
-  }, [formData.targetFrequency, frequencyRestrictions]);
+    // Basic validation - ensure we have either estimated hours or total time needed
+    const hasTimeInput = (parseFloat(formData.estimatedHours || '0') > 0) || (parseFloat(formData.totalTimeNeeded || '0') > 0);
+    return !hasTimeInput;
+  }, [formData.estimatedHours, formData.totalTimeNeeded]);
 
-  // Auto-adjust frequency when restrictions change
+  // Auto-sync estimated hours when total time needed changes
   useEffect(() => {
-    if (frequencyRestrictions.disableWeekly && formData.targetFrequency === 'weekly') {
-      setFormData(f => ({ ...f, targetFrequency: 'daily' }));
+    if (formData.totalTimeNeeded && parseFloat(formData.totalTimeNeeded) > 0) {
+      const totalHours = parseFloat(formData.totalTimeNeeded);
+      const hours = Math.floor(totalHours);
+      const minutes = Math.round((totalHours - hours) * 60);
+      setFormData(f => ({ ...f, estimatedHours: hours.toString(), estimatedMinutes: minutes.toString() }));
     }
-    if (frequencyRestrictions.disable3xWeek && formData.targetFrequency === '3x-week') {
-      setFormData(f => ({ ...f, targetFrequency: 'daily' }));
-    }
-  }, [frequencyRestrictions.disableWeekly, frequencyRestrictions.disable3xWeek, formData.targetFrequency]);
+  }, [formData.totalTimeNeeded]);
 
   // Check time slot availability for one-sitting tasks on deadline day
   const oneSittingTimeSlotCheck = useMemo(() => {
