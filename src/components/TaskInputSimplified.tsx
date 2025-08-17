@@ -242,7 +242,6 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
       importance: formData.impact === 'high',
       deadlineType: formData.deadlineType,
       schedulingPreference: formData.schedulingPreference,
-      sessionDuration: formData.sessionDuration,
       totalTimeNeeded: formData.totalTimeNeeded ? parseFloat(formData.totalTimeNeeded) : undefined,
       isOneTimeTask: formData.isOneTimeTask,
       startDate: formData.startDate || today,
