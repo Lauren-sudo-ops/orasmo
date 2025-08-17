@@ -260,7 +260,6 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
       taskType: '',
       deadlineType: 'hard',
       schedulingPreference: 'consistent',
-      sessionDuration: 2,
       isOneTimeTask: false,
       startDate: today,
       totalTimeNeeded: '',
