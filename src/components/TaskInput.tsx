@@ -116,7 +116,6 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
     schedulingPreference: 'consistent' as 'consistent' | 'opportunistic' | 'intensive',
     sessionDuration: 2, // Preferred session duration in hours
     totalTimeNeeded: '', // Total time needed (alternative input method)
-    maxSessionLength: 2, // Default 2 hours for no-deadline tasks
     isOneTimeTask: false, // New field for one-time tasks
     startDate: new Date().toISOString().split('T')[0], // New: start date defaults to today
   });
