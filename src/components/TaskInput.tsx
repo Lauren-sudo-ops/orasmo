@@ -434,7 +434,9 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
       // New fields for deadline flexibility
       deadlineType: formData.deadline ? formData.deadlineType : 'none',
       schedulingPreference: formData.schedulingPreference,
-      targetFrequency: formData.targetFrequency,
+      // Session-based estimation properties
+      sessionDuration: formData.sessionDuration,
+      totalTimeNeeded: parseFloat(formData.totalTimeNeeded || '0') || undefined,
       maxSessionLength: formData.deadlineType === 'none' ? formData.maxSessionLength : undefined,
       isOneTimeTask: formData.isOneTimeTask,
       startDate: formData.startDate || today,
@@ -555,7 +557,7 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
                   {isOneSittingNoTimeSlot && (
                     <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700 rounded-lg">
                       <div className="flex items-start gap-2">
-                        <span className="text-red-500 text-sm">📅</span>
+                        <span className="text-red-500 text-sm">��</span>
                         <div className="text-xs text-red-700 dark:text-red-200">
                           <div className="font-medium mb-1">No Available Time Slot</div>
                           <div>{oneSittingTimeSlotCheck.message}</div>
