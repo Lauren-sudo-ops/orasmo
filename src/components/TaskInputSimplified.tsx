@@ -178,10 +178,10 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
 
   const isOneSittingNoTimeSlot = formData.isOneTimeTask && !oneSittingTimeSlotCheck.hasSlot;
 
-  const isFormValid = formData.title.trim() && 
-                     (totalTime > 0 || (formData.estimationMode === 'session' && calculateSessionBasedTotal > 0)) &&
-                     formData.impact && 
-                     isDeadlineValid && 
+  const isFormValid = formData.title.trim() &&
+                     (totalTime > 0 || (formData.totalTimeNeeded && parseFloat(formData.totalTimeNeeded) > 0)) &&
+                     formData.impact &&
+                     isDeadlineValid &&
                      isStartDateValid &&
                      (!formData.isOneTimeTask || (formData.deadline && !isOneSittingTooLong && !isOneSittingNoTimeSlot));
 
