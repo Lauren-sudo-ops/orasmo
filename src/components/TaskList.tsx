@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { BookOpen, Edit, Trash2, CheckCircle2, X, Info, ChevronDown, ChevronUp, HelpCircle, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { Task, UserSettings } from '../types';
-import { formatTime, checkFrequencyDeadlineConflict } from '../utils/scheduling';
+import { formatTime, calculateSessionDistribution } from '../utils/scheduling';
 
 interface TaskListProps {
   tasks: Task[];
