@@ -25,7 +25,6 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
     taskType: '',
     deadlineType: 'hard' as 'hard' | 'soft' | 'none',
     schedulingPreference: 'consistent' as 'consistent' | 'opportunistic' | 'intensive',
-    sessionDuration: 2, // Default session duration in hours
     isOneTimeTask: false,
     startDate: new Date().toISOString().split('T')[0],
     // Simplified estimation fields
