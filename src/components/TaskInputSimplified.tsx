@@ -78,8 +78,8 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
   // Reset conflicting options when one-sitting task is toggled
   useEffect(() => {
     if (formData.isOneTimeTask) {
-      // One-sitting tasks don't need frequency preferences, don't use start dates, and must use total time estimation
-      setFormData(f => ({ ...f, targetFrequency: 'daily', estimationMode: 'total' }));
+      // One-sitting tasks don't need session division and must use total time estimation
+      setFormData(f => ({ ...f, estimationMode: 'total' }));
     }
   }, [formData.isOneTimeTask]);
 
@@ -114,7 +114,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
     }
 
     return sessionDuration * workDays;
-  }, [formData.estimationMode, formData.sessionDurationHours, formData.sessionDurationMinutes, formData.deadline, formData.deadlineType, formData.startDate, formData.targetFrequency]);
+  }, [formData.estimationMode, formData.sessionDurationHours, formData.sessionDurationMinutes, formData.deadline, formData.deadlineType, formData.startDate]);
 
   // Get effective total time (either direct input or calculated from sessions)
   const getEffectiveTotalTime = () => {
@@ -142,14 +142,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
   }, [formData.deadline, formData.deadlineType, formData.startDate]);
 
   // Auto-adjust frequency when restrictions change
-  useEffect(() => {
-    if (frequencyRestrictions.disableWeekly && formData.targetFrequency === 'weekly') {
-      setFormData(prev => ({ ...prev, targetFrequency: 'daily' }));
-    }
-    if (frequencyRestrictions.disable3xWeek && formData.targetFrequency === '3x-week') {
-      setFormData(prev => ({ ...prev, targetFrequency: 'daily' }));
-    }
-  }, [frequencyRestrictions.disableWeekly, frequencyRestrictions.disable3xWeek, formData.targetFrequency]);
+  // No frequency restrictions needed - using deadline-based distribution
 
   // Check if deadline conflicts with frequency preference
   const deadlineConflict = useMemo(() => {
@@ -284,7 +277,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
       importance: formData.impact === 'high',
       deadlineType: formData.deadlineType,
       schedulingPreference: formData.schedulingPreference,
-      targetFrequency: formData.targetFrequency,
+      sessionDuration: formData.sessionDuration,
       maxSessionLength: formData.deadlineType === 'none' ? formData.maxSessionLength : undefined,
       preferredSessionDuration: formData.estimationMode === 'session' ? convertToDecimalHours(formData.sessionDurationHours, formData.sessionDurationMinutes) : undefined,
       isOneTimeTask: formData.isOneTimeTask,
@@ -304,7 +297,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
       taskType: '',
       deadlineType: 'hard',
       schedulingPreference: 'consistent',
-      targetFrequency: 'daily',
+      sessionDuration: 2,
       maxSessionLength: 2,
       isOneTimeTask: false,
       startDate: today,
@@ -765,9 +758,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
                     <div className="text-sm text-gray-600 dark:text-gray-400 bg-blue-50 dark:bg-blue-900/20 rounded p-2">
                       <div className="font-medium">Calculated total: {formatTimeDisplay(Math.floor(calculateSessionBasedTotal).toString(), Math.round((calculateSessionBasedTotal % 1) * 60).toString())}</div>
                       <div className="text-xs mt-1">
-                        Based on {formData.targetFrequency === 'daily' ? 'daily' :
-                                formData.targetFrequency === '3x-week' ? '3x per week' :
-                                formData.targetFrequency === 'weekly' ? 'weekly' : 'flexible'} frequency until deadline
+                        Sessions distributed automatically based on deadline pressure
                       </div>
                     </div>
                   )}
