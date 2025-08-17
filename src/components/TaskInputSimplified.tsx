@@ -683,14 +683,6 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-300">per session</div>
                   </div>
-                  {calculateSessionBasedTotal > 0 && (
-                    <div className="text-sm text-gray-600 dark:text-gray-400 bg-blue-50 dark:bg-blue-900/20 rounded p-2">
-                      <div className="font-medium">Calculated total: {formatTimeDisplay(Math.floor(calculateSessionBasedTotal).toString(), Math.round((calculateSessionBasedTotal % 1) * 60).toString())}</div>
-                      <div className="text-xs mt-1">
-                        Sessions distributed automatically based on deadline pressure
-                      </div>
-                    </div>
-                  )}
                 </div>
                 <div className="flex items-center gap-4 text-xs">
                   <button
