@@ -87,10 +87,10 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
 
   // Simplified: no complex session-based calculation needed
 
-  // Get effective total time (either direct input or calculated from sessions)
+  // Get effective total time (use totalTimeNeeded if provided, otherwise estimatedHours+Minutes)
   const getEffectiveTotalTime = () => {
-    if (formData.estimationMode === 'session') {
-      return calculateSessionBasedTotal;
+    if (formData.totalTimeNeeded && parseFloat(formData.totalTimeNeeded) > 0) {
+      return parseFloat(formData.totalTimeNeeded);
     }
     return convertToDecimalHours(formData.estimatedHours, formData.estimatedMinutes);
   };
