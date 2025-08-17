@@ -169,14 +169,17 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
       return { hasConflict: false };
     }
 
-    return checkFrequencyDeadlineConflict(
-      formData.targetFrequency,
-      effectiveTime,
-      formData.deadline,
-      formData.startDate || today,
-      userSettings.dailyAvailableHours
+    return calculateSessionDistribution(
+      {
+        deadline: formData.deadline,
+        estimatedHours: effectiveTime,
+        sessionDuration: formData.sessionDuration || 2,
+        deadlineType: formData.deadlineType,
+        startDate: formData.startDate
+      },
+      userSettings
     );
-  }, [formData.targetFrequency, formData.deadline, formData.deadlineType, formData.startDate, formData.isOneTimeTask, getEffectiveTotalTime(), userSettings.dailyAvailableHours, today]);
+  }, [formData.sessionDuration, formData.deadline, formData.deadlineType, formData.startDate, formData.isOneTimeTask, getEffectiveTotalTime(), userSettings, today]);
 
   // Show custom category input when "Custom..." is selected
   const showCustomCategory = formData.category === 'Custom...';
