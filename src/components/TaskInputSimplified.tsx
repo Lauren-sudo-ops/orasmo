@@ -29,8 +29,7 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
     maxSessionLength: 2, // Default 2 hours for no-deadline tasks
     isOneTimeTask: false,
     startDate: new Date().toISOString().split('T')[0],
-    // Session-based estimation fields
-    estimationMode: 'total' as 'total' | 'session',
+    // Simplified estimation fields
     totalTimeNeeded: '',
   });
 
