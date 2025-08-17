@@ -89,7 +89,10 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
     return parseInt(hours || '0') + parseInt(minutes || '0') / 60;
   };
 
-  // Simplified: no complex session-based calculation needed
+  // Temporary: minimal function to prevent runtime errors
+  const calculateSessionBasedTotal = useMemo(() => {
+    return 0; // Always return 0 since we're not using this anymore
+  }, []);
 
   // Get effective total time (use totalTimeNeeded if provided, otherwise estimatedHours+Minutes)
   const getEffectiveTotalTime = () => {
