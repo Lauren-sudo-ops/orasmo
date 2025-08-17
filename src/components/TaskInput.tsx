@@ -453,7 +453,8 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
       taskType: '',
       deadlineType: 'hard',
       schedulingPreference: 'consistent',
-      targetFrequency: 'daily', // Reset to daily default
+      sessionDuration: 2, // Default 2 hours per session
+      totalTimeNeeded: '',
       maxSessionLength: 2,
       isOneTimeTask: false,
       startDate: today,
