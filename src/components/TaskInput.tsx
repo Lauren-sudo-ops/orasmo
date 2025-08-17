@@ -734,61 +734,71 @@ const TaskInput: React.FC<TaskInputProps> = ({ onAddTask, onCancel, userSettings
                     </label>
                   </div>
 
-                  {/* Work frequency preference - now applies to ALL tasks */}
+                  {/* Session-based estimation for all tasks */}
                   <div className="space-y-3 p-3 bg-blue-50 dark:bg-blue-900/30 rounded-lg border border-blue-200 dark:border-blue-700">
                     <div>
-                      <label className="block text-xs font-medium text-gray-700 dark:text-gray-200 mb-1">Work frequency preference</label>
-                      <select
-                        value={formData.targetFrequency}
-                        onChange={e => setFormData(f => ({ ...f, targetFrequency: e.target.value as any }))}
-                        className="w-full px-2 py-1 border rounded text-sm bg-white dark:bg-gray-800 dark:text-white"
-                      >
-                        <option value="daily">Daily progress (default)</option>
-                        <option value="3x-week">Few times per week</option>
-                        <option value="weekly">Weekly sessions</option>
-                        <option value="flexible">When I have time</option>
-                      </select>
-                      
-                      {/* Show warning if frequency conflicts with deadline */}
-                      {deadlineConflict.hasConflict && (
-                        <div className="mt-2 p-2 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded text-xs text-amber-700 dark:text-amber-200">
-                          <div className="flex items-start gap-1">
-                            <span className="text-amber-600 dark:text-amber-400"></span>
-                            <div>
-                              <div className="font-medium">Frequency preference may not allow completion before deadline</div>
-                              <div className="mt-1">{deadlineConflict.reason}</div>
-                              {deadlineConflict.recommendedFrequency && (
-                                <div className="mt-1">
-                                  <strong>Recommended:</strong> Switch to "{deadlineConflict.recommendedFrequency}" frequency, or daily scheduling will be used instead.
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      )}
+                      <label className="block text-xs font-medium text-gray-700 dark:text-gray-200 mb-1">Session duration</label>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="number"
+                          value={formData.sessionDuration}
+                          onChange={e => setFormData(f => ({ ...f, sessionDuration: parseFloat(e.target.value) || 2 }))}
+                          min="0.5"
+                          max="8"
+                          step="0.5"
+                          className="w-20 px-2 py-1 border rounded text-sm bg-white dark:bg-gray-800 dark:text-white"
+                        />
+                        <span className="text-xs text-gray-600 dark:text-gray-400">hours per session</span>
+                      </div>
                     </div>
 
-                    {/* Additional preferences for no-deadline tasks */}
-                    {formData.deadlineType === 'none' && (
-                      <>
-                        {/* Maximum session length for no-deadline tasks */}
-                        <div>
-                          <label className="block text-xs font-medium text-gray-700 dark:text-gray-200 mb-1">Maximum session length</label>
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="number"
-                              min={0.5}
-                              max={8}
-                              step={0.5}
-                              value={formData.maxSessionLength}
-                              onChange={e => setFormData(f => ({ ...f, maxSessionLength: Math.max(0.5, Math.min(8, parseFloat(e.target.value) || 2)) }))}
-                              className="w-24 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent border-gray-300 bg-white dark:bg-gray-800 dark:text-white"
-                            />
-                            <span className="text-xs text-gray-600 dark:text-gray-400">hours</span>
-                          </div>
-                          <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">Only applies to tasks without deadlines.</div>
+                    {/* Total time alternative input */}
+                    <div>
+                      <label className="block text-xs font-medium text-gray-700 dark:text-gray-200 mb-1">Total time needed (optional)</label>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="number"
+                          value={formData.totalTimeNeeded}
+                          onChange={e => setFormData(f => ({ ...f, totalTimeNeeded: e.target.value }))}
+                          placeholder="e.g., 12"
+                          min="0"
+                          step="0.5"
+                          className="w-24 px-2 py-1 border rounded text-sm bg-white dark:bg-gray-800 dark:text-white"
+                        />
+                        <span className="text-xs text-gray-600 dark:text-gray-400">total hours</span>
+                      </div>
+                    </div>
+
+                    {/* Session calculation display */}
+                    {sessionCalculation.totalHours > 0 && (
+                      <div className="p-2 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded text-xs">
+                        <div className="font-medium text-green-800 dark:text-green-200">
+                          📅 {sessionCalculation.estimatedSessions} sessions × {sessionCalculation.sessionDuration}h = {sessionCalculation.totalHours}h total
                         </div>
-                      </>
+                        <div className="text-green-700 dark:text-green-300 mt-1">
+                          {sessionDistribution.description}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Maximum session length for no-deadline tasks */}
+                    {formData.deadlineType === 'none' && (
+                      <div>
+                        <label className="block text-xs font-medium text-gray-700 dark:text-gray-200 mb-1">Maximum session length</label>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            min={0.5}
+                            max={8}
+                            step={0.5}
+                            value={formData.maxSessionLength}
+                            onChange={e => setFormData(f => ({ ...f, maxSessionLength: Math.max(0.5, Math.min(8, parseFloat(e.target.value) || 2)) }))}
+                            className="w-24 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent border-gray-300 bg-white dark:bg-gray-800 dark:text-white"
+                          />
+                          <span className="text-xs text-gray-600 dark:text-gray-400">hours</span>
+                        </div>
+                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">Only applies to tasks without deadlines.</div>
+                      </div>
                     )}
                   </div>
                 </div>
