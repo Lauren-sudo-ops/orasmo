@@ -266,6 +266,10 @@ const TaskInputSimplified: React.FC<TaskInputProps> = ({ onAddTask, onCancel, us
       isOneTimeTask: false,
       startDate: today,
       totalTimeNeeded: '',
+      // Temporary: keep these until UI cleanup is complete
+      estimationMode: 'total',
+      sessionDurationHours: '',
+      sessionDurationMinutes: '30',
     });
     // Hide the form after successful submission
     onCancel?.();
